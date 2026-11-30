@@ -207,3 +207,82 @@ function tambahMahasiswa(): void {
   simpanData(); // Simpan perubahan ke file agar tidak hilang
   console.log("Data berhasil ditambahkan.");
 }
+ 
+// ============================================================
+// BAGIAN 4: READ (TAMPIL DATA)
+// ============================================================
+ 
+// Fungsi tanpa parameter untuk mencetak judul kolom tabel
+function cetakHeader(): void {
+  console.log(buatGaris(86)); // Garis atas tabel
+  // Judul kolom, dirapikan dengan padEnd agar sejajar
+  console.log("No".padEnd(4) + "NIM".padEnd(17) + "Nama".padEnd(18) + "Jurusan".padEnd(20) + "T/UTS/UAS".padEnd(14) + "Akhir".padEnd(8) + "Grade");
+  console.log(buatGaris(86)); // Garis bawah judul
+}
+ 
+// Fungsi untuk mencetak satu baris data mahasiswa
+function cetakBaris(m: Mahasiswa, no: number): void {
+  const akhir: number = hitungNilaiAkhir(m); // Hitung nilai akhir
+  const grade: string = tentukanGrade(akhir); // Tentukan grade-nya
+  const nilaiGabung: string = `${m.nilaiTugas}/${m.nilaiUTS}/${m.nilaiUAS}`; // Gabungkan 3 nilai
+  // Cetak satu baris dengan lebar kolom yang tetap
+  console.log(String(no).padEnd(4) + m.nim.padEnd(17) + m.nama.padEnd(18) + m.jurusan.padEnd(20) + nilaiGabung.padEnd(14) + formatNilai(akhir).padEnd(8) + grade);
+}
+ 
+// Fungsi untuk menampilkan sekumpulan data dalam bentuk tabel rapi
+function tampilkanDaftar(data: Mahasiswa[]): void {
+  cetakHeader(); // Cetak judul kolom
+  let no: number = 0; // Penghitung nomor urut
+  // Perulangan for...of: ambil satu per satu data mahasiswa
+  for (const m of data) {
+    no += 1; // Naikkan nomor urut
+    cetakBaris(m, no); // Cetak baris data
+    // Setiap kelipatan 5 baris diberi garis tipis (memakai operator % dan &&)
+    if (no % 5 === 0 && no !== data.length) {
+      console.log(buatGaris(86));
+    }
+  }
+  console.log(buatGaris(86)); // Garis penutup tabel
+  console.log(`Total: ${no} data`); // Tampilkan jumlah data
+}
+ 
+// Fungsi untuk menampilkan seluruh data
+function tampilSemua(): void {
+  console.log("\n--- Daftar Seluruh Mahasiswa ---");
+  // Jika array kosong, tampilkan pesan khusus
+  if (daftarMahasiswa.length === 0) {
+    console.log("Belum ada data mahasiswa.");
+  } else {
+    tampilkanDaftar(daftarMahasiswa); // Jika ada data, tampilkan tabel
+  }
+}
+ 
+// Fungsi untuk menampilkan detail satu mahasiswa berdasarkan NIM
+function tampilDetail(): void {
+  console.log("\n--- Detail Mahasiswa ---");
+  // Jika belum ada data sama sekali, hentikan fungsi
+  if (daftarMahasiswa.length === 0) {
+    console.log("Belum ada data mahasiswa.");
+    return;
+  }
+  const nim: string = tanya("Masukkan NIM: ").trim(); // Minta NIM yang dicari
+  const mhs: Mahasiswa | undefined = daftarMahasiswa.find((m) => m.nim === nim); // Cari dengan find
+  // Jika tidak ditemukan, beri pesan lalu keluar
+  if (mhs === undefined) {
+    console.log("Data dengan NIM tersebut tidak ditemukan.");
+    return;
+  }
+  const akhir: number = hitungNilaiAkhir(mhs); // Hitung nilai akhir
+  const grade: string = tentukanGrade(akhir); // Tentukan grade
+  const lulus: boolean = akhir >= NILAI_LULUS; // Status lulus bertipe boolean
+  // Cetak seluruh detail data
+  console.log(`NIM         : ${mhs.nim}`);
+  console.log(`Nama        : ${mhs.nama}`);
+  console.log(`Jurusan     : ${mhs.jurusan}`);
+  console.log(`Nilai Tugas : ${mhs.nilaiTugas}`);
+  console.log(`Nilai UTS   : ${mhs.nilaiUTS}`);
+  console.log(`Nilai UAS   : ${mhs.nilaiUAS}`);
+  console.log(`Nilai Akhir : ${formatNilai(akhir)}`);
+  console.log(`Grade       : ${grade} (${deskripsiGrade(grade)})`);
+  console.log(`Status      : ${lulus ? "LULUS" : "TIDAK LULUS"}`);
+}

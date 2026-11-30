@@ -4,7 +4,7 @@ import * as readlineSync from "readline-sync";
 import * as fs from "fs";
  
 // ============================================================
-// BAGIAN 1: TIPE DATA, KONSTANTA, DAN DATA AWAL (SEED)
+// BAGIAN 1: TIPE DATA, KONSTANTA, DAN DATA AWAL (SEED)   (DIAS)
 // ============================================================
  
 // Mendefinisikan bentuk (tipe) data untuk satu mahasiswa
@@ -28,12 +28,12 @@ const FILE_DATA: string = "data-mahasiswa.json";
  
 // Data awal (seed), hanya dipakai kalau file data belum ada
 const dataAwal: Mahasiswa[] = [
-  { nim: "263140707111001", nama: "Budi Santoso", jurusan: "Teknik Informatika", nilaiTugas: 80, nilaiUTS: 75, nilaiUAS: 85 },
-  { nim: "263140707111002", nama: "Siti Aminah", jurusan: "Sistem Informasi", nilaiTugas: 90, nilaiUTS: 88, nilaiUAS: 92 },
-  { nim: "263140707111003", nama: "Andi Wijaya", jurusan: "Teknik Informatika", nilaiTugas: 60, nilaiUTS: 55, nilaiUAS: 50 },
-  { nim: "263140707111004", nama: "Dewi Lestari", jurusan: "Manajemen Bisnis", nilaiTugas: 72, nilaiUTS: 68, nilaiUAS: 75 },
-  { nim: "263140707111005", nama: "Rizky Pratama", jurusan: "Sistem Informasi", nilaiTugas: 45, nilaiUTS: 40, nilaiUAS: 38 },
-  { nim: "263140707111006", nama: "Nadia Putri", jurusan: "Manajemen Bisnis", nilaiTugas: 85, nilaiUTS: 80, nilaiUAS: 78 },
+  { nim: "001", nama: "Salsa Nabila", jurusan: "Teknik Sipil", nilaiTugas: 80, nilaiUTS: 75, nilaiUAS: 85 },
+  { nim: "002", nama: "Danilo Junio", jurusan: "Desain Grafis", nilaiTugas: 90, nilaiUTS: 88, nilaiUAS: 92 },
+  { nim: "003", nama: "Fachry Zaenal", jurusan: "Teknik Informatika", nilaiTugas: 60, nilaiUTS: 55, nilaiUAS: 50 },
+  { nim: "004", nama: "Gilang Dwi", jurusan: "Farmasi", nilaiTugas: 72, nilaiUTS: 68, nilaiUAS: 75 },
+  { nim: "005", nama: "Nadeen Shakila", jurusan: "Manajemen", nilaiTugas: 45, nilaiUTS: 40, nilaiUAS: 38 },
+  { nim: "006", nama: "Arvin Hizkia", jurusan: "Manajemen Bisnis", nilaiTugas: 85, nilaiUTS: 80, nilaiUAS: 78 },
 ];
  
 // Fungsi untuk membaca data dari file; jika file belum ada atau rusak, pakai data awal
@@ -68,7 +68,7 @@ function simpanData(): void {
 }
  
 // ============================================================
-// BAGIAN 2: FUNGSI BANTU (INPUT, HITUNG, FORMAT)
+// BAGIAN 2: FUNGSI BANTU (INPUT, HITUNG, FORMAT)  (DIAS)
 // ============================================================
  
 // Fungsi (dengan parameter) untuk menampilkan pertanyaan dan mengembalikan jawaban pengguna
@@ -187,4 +187,23 @@ function inputNimBaru(): string {
     }
   }
   return nim; // Kembalikan NIM yang valid
+}
+
+// ============================================================
+// BAGIAN 3: CREATE (TAMBAH DATA) (Dias)
+// ============================================================
+ 
+// Fungsi untuk menambah data mahasiswa baru (tanpa return / void)
+function tambahMahasiswa(): void {
+  console.log("\n--- Tambah Mahasiswa ---");
+  const nim: string = inputNimBaru(); // Minta NIM yang unik dan valid
+  const nama: string = inputTeks("Nama"); // Minta nama (tidak boleh kosong)
+  const jurusan: string = inputTeks("Jurusan"); // Minta jurusan (tidak boleh kosong)
+  const nilaiTugas: number = inputNilai("Nilai Tugas"); // Minta nilai tugas
+  const nilaiUTS: number = inputNilai("Nilai UTS"); // Minta nilai UTS
+  const nilaiUAS: number = inputNilai("Nilai UAS"); // Minta nilai UAS
+  // Menambahkan data baru ke akhir array dengan push
+  daftarMahasiswa.push({ nim, nama, jurusan, nilaiTugas, nilaiUTS, nilaiUAS });
+  simpanData(); // Simpan perubahan ke file agar tidak hilang
+  console.log("Data berhasil ditambahkan.");
 }

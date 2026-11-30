@@ -209,7 +209,7 @@ function tambahMahasiswa(): void {
 }
  
 // ============================================================
-// BAGIAN 4: READ (TAMPIL DATA)
+// BAGIAN 4: READ (TAMPIL DATA) (Rana) 
 // ============================================================
  
 // Fungsi tanpa parameter untuk mencetak judul kolom tabel
@@ -285,4 +285,75 @@ function tampilDetail(): void {
   console.log(`Nilai Akhir : ${formatNilai(akhir)}`);
   console.log(`Grade       : ${grade} (${deskripsiGrade(grade)})`);
   console.log(`Status      : ${lulus ? "LULUS" : "TIDAK LULUS"}`);
+}
+
+// ============================================================
+// BAGIAN 5: UPDATE (UBAH DATA)   (Rana)
+// ============================================================
+ 
+// Fungsi untuk mengubah data mahasiswa berdasarkan NIM
+function ubahMahasiswa(): void {
+  console.log("\n--- Ubah Data Mahasiswa ---");
+  const nim: string = tanya("Masukkan NIM yang diubah: ").trim(); // Minta NIM
+  const mhs: Mahasiswa | undefined = daftarMahasiswa.find((m) => m.nim === nim); // Cari datanya
+ 
+  // TINGKAT 1: cek apakah data ditemukan
+  if (mhs !== undefined) {
+    console.log("1. Nama  2. Jurusan  3. Nilai Tugas  4. Nilai UTS  5. Nilai UAS");
+    const pilihan: string = tanya("Pilih data yang diubah: ").trim(); // Pilihan pengguna
+ 
+    // TINGKAT 2: switch untuk menentukan bagian data yang diubah
+    switch (pilihan) {
+      case "1":
+        mhs.nama = inputTeks("Nama baru"); // Ubah nama
+        simpanData(); // Simpan perubahan ke file
+        console.log("Nama berhasil diubah.");
+        break;
+      case "2":
+        mhs.jurusan = inputTeks("Jurusan baru"); // Ubah jurusan
+        simpanData(); // Simpan perubahan ke file
+        console.log("Jurusan berhasil diubah.");
+        break;
+      case "3": {
+        const baru: number = inputNilai("Nilai Tugas baru"); // Minta nilai baru
+        // TINGKAT 3: cek apakah nilai benar-benar berubah
+        if (baru !== mhs.nilaiTugas) {
+          mhs.nilaiTugas = baru; // Simpan nilai baru
+          simpanData(); // Simpan perubahan ke file
+          console.log("Nilai Tugas berhasil diubah.");
+        } else {
+          console.log("Nilai sama dengan sebelumnya, tidak ada perubahan.");
+        }
+        break;
+      }
+      case "4": {
+        const baru: number = inputNilai("Nilai UTS baru"); // Minta nilai baru
+        // TINGKAT 3: cek apakah nilai benar-benar berubah
+        if (baru !== mhs.nilaiUTS) {
+          mhs.nilaiUTS = baru; // Simpan nilai baru
+          simpanData(); // Simpan perubahan ke file
+          console.log("Nilai UTS berhasil diubah.");
+        } else {
+          console.log("Nilai sama dengan sebelumnya, tidak ada perubahan.");
+        }
+        break;
+      }
+      case "5": {
+        const baru: number = inputNilai("Nilai UAS baru"); // Minta nilai baru
+        // TINGKAT 3: cek apakah nilai benar-benar berubah
+        if (baru !== mhs.nilaiUAS) {
+          mhs.nilaiUAS = baru; // Simpan nilai baru
+          simpanData(); // Simpan perubahan ke file
+          console.log("Nilai UAS berhasil diubah.");
+        } else {
+          console.log("Nilai sama dengan sebelumnya, tidak ada perubahan.");
+        }
+        break;
+      }
+      default:
+        console.log("Pilihan tidak valid."); // Jika pilihan di luar 1-5
+    }
+  } else {
+    console.log("Data dengan NIM tersebut tidak ditemukan."); // Pesan jika NIM tidak ada
+  }
 }

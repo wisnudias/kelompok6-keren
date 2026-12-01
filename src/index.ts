@@ -383,7 +383,7 @@ function hapusMahasiswa(): void {
     console.log("Penghapusan dibatalkan.");
   }
 }
-feat-search
+
 // ============================================================
 // BAGIAN 7: SEARCH (CARI DATA)
 // ============================================================
@@ -452,3 +452,110 @@ function cariData(): void {
     tampilkanDaftar(hasil); // Cetak hasil dalam bentuk tabel
   }
 }
+// ============================================================
+// BAGIAN 8: STATISTIK KELAS (TAMBAHAN: map, reduce, forEach)
+// ============================================================
+ 
+// Fungsi untuk menampilkan ringkasan statistik nilai seluruh mahasiswa
+function tampilStatistik(): void {
+  console.log("\n--- Statistik Kelas ---");
+  // Jika belum ada data, statistik tidak bisa dihitung
+  if (daftarMahasiswa.length === 0) {
+    console.log("Belum ada data mahasiswa.");
+    return;
+  }
+  // map: ubah daftar mahasiswa menjadi daftar nilai akhir
+  const semuaNilai: number[] = daftarMahasiswa.map((m) => hitungNilaiAkhir(m));
+  // reduce: jumlahkan seluruh nilai akhir
+  const total: number = semuaNilai.reduce((jumlah, n) => jumlah + n, 0);
+  const rata: number = total / semuaNilai.length; // Rata-rata kelas (operator /)
+  const tertinggi: number = Math.max(...semuaNilai); // Nilai akhir tertinggi
+  const terendah: number = Math.min(...semuaNilai); // Nilai akhir terendah
+  let rentang: number = tertinggi; // Mulai dari nilai tertinggi
+  rentang -= terendah; // Compound -= : kurangi dengan nilai terendah
+  // filter: hitung jumlah mahasiswa yang lulus
+  const jumlahLulus: number = daftarMahasiswa.filter((m) => hitungNilaiAkhir(m) >= NILAI_LULUS).length;
+  const persenLulus: number = hitungPersentase(jumlahLulus, daftarMahasiswa.length); // Persentase lulus
+ 
+  // Map untuk menghitung jumlah mahasiswa pada tiap grade
+  const distribusi: Map<string, number> = new Map<string, number>();
+  // forEach: hitung grade setiap mahasiswa
+  daftarMahasiswa.forEach((m) => {
+    const g: string = tentukanGrade(hitungNilaiAkhir(m)); // Grade mahasiswa ini
+    distribusi.set(g, (distribusi.get(g) ?? 0) + 1); // Tambah hitungannya
+  });
+ 
+  // Cetak seluruh ringkasan
+  console.log(`Jumlah mahasiswa : ${daftarMahasiswa.length}`);
+  console.log(`Rata-rata        : ${formatNilai(rata)}`);
+  console.log(`Tertinggi        : ${formatNilai(tertinggi)}`);
+  console.log(`Terendah         : ${formatNilai(terendah)}`);
+  console.log(`Selisih          : ${formatNilai(rentang)}`);
+  console.log(`Lulus            : ${jumlahLulus} (${formatNilai(persenLulus)}%)`);
+  // for...of: cetak jumlah mahasiswa untuk tiap grade
+  for (const g of ["A", "B", "C", "D", "E"]) {
+    console.log(`Grade ${g}          : ${distribusi.get(g) ?? 0}`);
+  }
+}
+
+// ============================================================
+// BAGIAN 9: MENU UTAMA     (Dias)
+// ============================================================
+ 
+// Fungsi tanpa parameter untuk mencetak daftar menu
+function tampilMenu(): void {
+  console.log("\n" + buatGaris(40));
+  console.log("   SISTEM DATA MAHASISWA DAN NILAI");
+  console.log(buatGaris(40));
+  console.log("1. Tambah Data");
+  console.log("2. Lihat Semua Data");
+  console.log("3. Lihat Detail (by NIM)");
+  console.log("4. Ubah Data");
+  console.log("5. Hapus Data");
+  console.log("6. Cari Data");
+  console.log("7. Statistik Kelas");
+  console.log("0. Keluar");
+}
+ 
+// Fungsi utama yang menjalankan menu berulang sampai pengguna memilih keluar
+function main(): void {
+  let jalan: boolean = true; // Penanda program masih berjalan
+  // Perulangan while: menu terus tampil sampai jalan menjadi false
+  while (jalan) {
+    tampilMenu(); // Tampilkan menu
+    const pilihan: string = tanya("Pilih menu: ").trim(); // Baca pilihan pengguna
+ 
+    // switch menentukan fitur yang dijalankan sesuai pilihan
+    switch (pilihan) {
+      case "1":
+        tambahMahasiswa(); // Fitur Create
+        break;
+      case "2":
+        tampilSemua(); // Fitur Read (semua data)
+        break;
+      case "3":
+        tampilDetail(); // Fitur Read (detail per NIM)
+        break;
+      case "4":
+        ubahMahasiswa(); // Fitur Update
+        break;
+      case "5":
+        hapusMahasiswa(); // Fitur Delete
+        break;
+      case "6":
+        cariData(); // Fitur Search
+        break;
+      case "7":
+        tampilStatistik(); // Fitur tambahan statistik
+        break;
+      case "0":
+        jalan = false; // Hentikan perulangan menu
+        console.log("Terima kasih, program selesai.");
+        break;
+      default:
+        console.log("Menu tidak valid! Pilih angka 0 sampai 7."); // Input menu salah ditangani
+    }
+  }
+}
+ // Memanggil fungsi utama untuk memulai program
+main();

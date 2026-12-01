@@ -357,6 +357,10 @@ function ubahMahasiswa(): void {
     console.log("Data dengan NIM tersebut tidak ditemukan."); // Pesan jika NIM tidak ada
   }
 }
+// ============================================================
+// BAGIAN 6: DELETE (HAPUS DATA)
+// ============================================================
+ 
 // Fungsi untuk menghapus data berdasarkan NIM, dengan konfirmasi Y/N
 function hapusMahasiswa(): void {
   console.log("\n--- Hapus Mahasiswa ---");
@@ -379,6 +383,7 @@ function hapusMahasiswa(): void {
     console.log("Penghapusan dibatalkan.");
   }
 }
+feat-search
 // ============================================================
 // BAGIAN 7: SEARCH (CARI DATA)
 // ============================================================

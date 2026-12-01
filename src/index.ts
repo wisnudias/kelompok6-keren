@@ -357,3 +357,25 @@ function ubahMahasiswa(): void {
     console.log("Data dengan NIM tersebut tidak ditemukan."); // Pesan jika NIM tidak ada
   }
 }
+// Fungsi untuk menghapus data berdasarkan NIM, dengan konfirmasi Y/N
+function hapusMahasiswa(): void {
+  console.log("\n--- Hapus Mahasiswa ---");
+  const nim: string = tanya("Masukkan NIM yang dihapus: ").trim(); // Minta NIM
+  const mhs: Mahasiswa | undefined = daftarMahasiswa.find((m) => m.nim === nim); // Cari datanya
+  // Jika NIM tidak ada, beri pesan lalu keluar
+  if (mhs === undefined) {
+    console.log("Data dengan NIM tersebut tidak ditemukan.");
+    return;
+  }
+  // Minta konfirmasi dan ubah ke huruf besar agar tidak sensitif huruf
+  const yakin: string = tanya(`Yakin hapus ${mhs.nama}? (Y/N): `).trim().toUpperCase();
+  // Hapus hanya jika jawabannya Y atau YA
+  if (yakin === "Y" || yakin === "YA") {
+    const index: number = daftarMahasiswa.findIndex((m) => m.nim === nim); // Cari posisi data
+    daftarMahasiswa.splice(index, 1); // Hapus 1 data pada posisi tersebut
+    simpanData(); // Simpan perubahan ke file
+    console.log("Data berhasil dihapus.");
+  } else {
+    console.log("Penghapusan dibatalkan.");
+  }
+}

@@ -379,3 +379,71 @@ function hapusMahasiswa(): void {
     console.log("Penghapusan dibatalkan.");
   }
 }
+// ============================================================
+// BAGIAN 7: SEARCH (CARI DATA)
+// ============================================================
+ 
+// Fungsi pencarian: kata kunci (tidak sensitif huruf besar/kecil) + 1 filter tambahan
+function cariData(): void {
+  console.log("\n--- Cari Mahasiswa ---");
+  // Kata kunci diubah ke huruf kecil agar pencarian tidak sensitif huruf besar/kecil
+  const kata: string = tanya("Kata kunci nama/NIM (kosongkan untuk semua): ").trim().toLowerCase();
+  // Tampilkan pilihan filter tambahan
+  console.log("Filter tambahan: 1. Tanpa filter  2. Jurusan  3. Status kelulusan  4. Rentang nilai akhir");
+  const pilihFilter: string = tanya("Pilih filter: ").trim();
+ 
+  // Tahap 1: saring berdasarkan kata kunci pada nama atau NIM (memakai filter dan ||)
+  let hasil: Mahasiswa[] = daftarMahasiswa.filter(
+    (m) => m.nama.toLowerCase().includes(kata) || m.nim.includes(kata)
+  );
+ 
+  // Tahap 2: saring lagi sesuai filter tambahan yang dipilih
+  switch (pilihFilter) {
+    case "1":
+      break; // Tanpa filter, hasil tidak diubah
+    case "2": {
+      const j: string = tanya("Nama jurusan: ").trim().toLowerCase(); // Minta jurusan
+      hasil = hasil.filter((m) => m.jurusan.toLowerCase().includes(j)); // Saring per jurusan
+      break;
+    }
+    case "3": {
+      const s: string = tanya("Status (lulus/tidak): ").trim().toLowerCase(); // Minta status
+      // Satu rantai if/else untuk menentukan jenis status yang dicari
+      if (s === "lulus") {
+        hasil = hasil.filter((m) => hitungNilaiAkhir(m) >= NILAI_LULUS); // Hanya yang lulus
+      } else if (s === "tidak") {
+        hasil = hasil.filter((m) => hitungNilaiAkhir(m) < NILAI_LULUS); // Hanya yang tidak lulus
+      } else {
+        console.log("Status tidak dikenali, filter status dilewati.");
+      }
+      break;
+    }
+    case "4": {
+      let min: number = inputNilai("Nilai akhir minimal"); // Batas bawah
+      let max: number = inputNilai("Nilai akhir maksimal"); // Batas atas
+      // Jika terbalik, tukar agar min selalu lebih kecil dari max
+      if (min > max) {
+        const tukar: number = min;
+        min = max;
+        max = tukar;
+      }
+      const bawah: number = min; // Salin batas bawah ke konstanta
+      const atas: number = max; // Salin batas atas ke konstanta
+      // Saring yang nilai akhirnya berada di dalam rentang
+      hasil = hasil.filter((m) => {
+        const a: number = hitungNilaiAkhir(m); // Hitung nilai akhir tiap mahasiswa
+        return a >= bawah && a <= atas; // Cek berada dalam rentang
+      });
+      break;
+    }
+    default:
+      console.log("Filter tidak valid, ditampilkan tanpa filter."); // Pilihan di luar 1-4
+  }
+ 
+  // Tampilkan hasil pencarian
+  if (hasil.length === 0) {
+    console.log("Data tidak ditemukan.");
+  } else {
+    tampilkanDaftar(hasil); // Cetak hasil dalam bentuk tabel
+  }
+}

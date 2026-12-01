@@ -358,7 +358,7 @@ function ubahMahasiswa(): void {
   }
 }
 // ============================================================
-// BAGIAN 6: DELETE (HAPUS DATA)
+// BAGIAN 6: DELETE (HAPUS DATA)      (Salsa)
 // ============================================================
  
 // Fungsi untuk menghapus data berdasarkan NIM, dengan konfirmasi Y/N
@@ -383,9 +383,9 @@ function hapusMahasiswa(): void {
     console.log("Penghapusan dibatalkan.");
   }
 }
-feat-search
+
 // ============================================================
-// BAGIAN 7: SEARCH (CARI DATA)
+// BAGIAN 7: SEARCH (CARI DATA)     (Salsa)
 // ============================================================
  
 // Fungsi pencarian: kata kunci (tidak sensitif huruf besar/kecil) + 1 filter tambahan
@@ -452,3 +452,50 @@ function cariData(): void {
     tampilkanDaftar(hasil); // Cetak hasil dalam bentuk tabel
   }
 }
+
+// ============================================================
+// BAGIAN 8: STATISTIK KELAS (TAMBAHAN: map, reduce, forEach)  (Dias)
+// ============================================================
+ 
+// Fungsi untuk menampilkan ringkasan statistik nilai seluruh mahasiswa
+function tampilStatistik(): void {
+  console.log("\n--- Statistik Kelas ---");
+  // Jika belum ada data, statistik tidak bisa dihitung
+  if (daftarMahasiswa.length === 0) {
+    console.log("Belum ada data mahasiswa.");
+    return;
+  }
+  // map: ubah daftar mahasiswa menjadi daftar nilai akhir
+  const semuaNilai: number[] = daftarMahasiswa.map((m) => hitungNilaiAkhir(m));
+  // reduce: jumlahkan seluruh nilai akhir
+  const total: number = semuaNilai.reduce((jumlah, n) => jumlah + n, 0);
+  const rata: number = total / semuaNilai.length; // Rata-rata kelas (operator /)
+  const tertinggi: number = Math.max(...semuaNilai); // Nilai akhir tertinggi
+  const terendah: number = Math.min(...semuaNilai); // Nilai akhir terendah
+  let rentang: number = tertinggi; // Mulai dari nilai tertinggi
+  rentang -= terendah; // Compound -= : kurangi dengan nilai terendah
+  // filter: hitung jumlah mahasiswa yang lulus
+  const jumlahLulus: number = daftarMahasiswa.filter((m) => hitungNilaiAkhir(m) >= NILAI_LULUS).length;
+  const persenLulus: number = hitungPersentase(jumlahLulus, daftarMahasiswa.length); // Persentase lulus
+ 
+  // Map untuk menghitung jumlah mahasiswa pada tiap grade
+  const distribusi: Map<string, number> = new Map<string, number>();
+  // forEach: hitung grade setiap mahasiswa
+  daftarMahasiswa.forEach((m) => {
+    const g: string = tentukanGrade(hitungNilaiAkhir(m)); // Grade mahasiswa ini
+    distribusi.set(g, (distribusi.get(g) ?? 0) + 1); // Tambah hitungannya
+  });
+ 
+  // Cetak seluruh ringkasan
+  console.log(`Jumlah mahasiswa : ${daftarMahasiswa.length}`);
+  console.log(`Rata-rata        : ${formatNilai(rata)}`);
+  console.log(`Tertinggi        : ${formatNilai(tertinggi)}`);
+  console.log(`Terendah         : ${formatNilai(terendah)}`);
+  console.log(`Selisih          : ${formatNilai(rentang)}`);
+  console.log(`Lulus            : ${jumlahLulus} (${formatNilai(persenLulus)}%)`);
+  // for...of: cetak jumlah mahasiswa untuk tiap grade
+  for (const g of ["A", "B", "C", "D", "E"]) {
+    console.log(`Grade ${g}          : ${distribusi.get(g) ?? 0}`);
+  }
+}
+ 

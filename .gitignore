@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+data-mahasiswa.json 
+package-lock.json
+

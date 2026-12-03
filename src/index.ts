@@ -358,7 +358,7 @@ function ubahMahasiswa(): void {
   }
 }
 // ============================================================
-// BAGIAN 6: DELETE (HAPUS DATA)
+// BAGIAN 6: DELETE (HAPUS DATA)      (Salsa)
 // ============================================================
  
 // Fungsi untuk menghapus data berdasarkan NIM, dengan konfirmasi Y/N
@@ -385,7 +385,7 @@ function hapusMahasiswa(): void {
 }
 
 // ============================================================
-// BAGIAN 7: SEARCH (CARI DATA)
+// BAGIAN 7: SEARCH (CARI DATA)     (Salsa)
 // ============================================================
  
 // Fungsi pencarian: kata kunci (tidak sensitif huruf besar/kecil) + 1 filter tambahan

@@ -454,7 +454,7 @@ function cariData(): void {
 }
 
 // ============================================================
-// BAGIAN 8: STATISTIK KELAS (TAMBAHAN: map, reduce, forEach)  (Dias)
+// BAGIAN 8: STATISTIK KELAS (TAMBAHAN: map, reduce, forEach)
 // ============================================================
  
 // Fungsi untuk menampilkan ringkasan statistik nilai seluruh mahasiswa
@@ -498,4 +498,3 @@ function tampilStatistik(): void {
     console.log(`Grade ${g}          : ${distribusi.get(g) ?? 0}`);
   }
 }
- 

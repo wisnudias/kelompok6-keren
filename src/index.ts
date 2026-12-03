@@ -138,20 +138,15 @@ function buatGaris(panjang: number): string {
   return garis; // Kembalikan garis yang sudah jadi
 }
  
-// Fungsi untuk meminta teks yang hanya boleh berisi huruf (perulangan while)
+// Fungsi untuk meminta teks yang tidak boleh kosong (perulangan while)
 function inputTeks(label: string): string {
   let teks: string = ""; // Penampung jawaban pengguna
-  let valid: boolean = false; // Penanda apakah jawaban sudah valid
-  // Ulangi terus selama jawaban belum valid
-  while (!valid) {
+  // Ulangi terus selama jawaban masih kosong
+  while (teks === "") {
     teks = tanya(`${label}: `).trim(); // Baca jawaban dan buang spasi di tepi
+    // Jika kosong, beri pesan kesalahan
     if (teks === "") {
       console.log(`${label} tidak boleh kosong.`);
-    } else if (!/^[A-Za-z][A-Za-z .'-]*$/.test(teks)) {
-      // Harus diawali huruf, isinya huruf, spasi, titik, apostrof, atau strip
-      console.log(`${label} hanya boleh berisi huruf, tidak boleh angka.`);
-    } else {
-      valid = true; // Semua aturan terpenuhi
     }
   }
   return teks; // Kembalikan jawaban yang valid
@@ -164,8 +159,8 @@ function inputNilai(label: string): number {
   do {
     const teks: string = tanya(`${label} (0-100): `).trim(); // Baca jawaban
     nilai = Number(teks); // Ubah teks menjadi angka
-    // Valid jika berupa angka biasa (tanpa huruf/simbol) dan berada di rentang 0 sampai 100
-    valid = /^\d+(\.\d+)?$/.test(teks) && nilai >= 0 && nilai <= 100;
+    // Valid jika tidak kosong, berupa angka, dan berada di rentang 0 sampai 100
+    valid = teks !== "" && !isNaN(nilai) && nilai >= 0 && nilai <= 100;
     // Jika tidak valid, beri pesan dan ulangi
     if (!valid) {
       console.log("Nilai tidak valid! Masukkan angka 0 sampai 100.");
